@@ -1,0 +1,20 @@
+
+{
+  "name": "PartyPlay - Offline Games",
+  "short_name": "PartyPlay",
+  "description": "Play fun offline mini games with friends.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101020",
+  "theme_color": "#101020",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
