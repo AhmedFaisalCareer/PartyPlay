@@ -1,0 +1,19 @@
+{
+  "name": "PartyPlay 2.0",
+  "short_name": "PartyPlay",
+  "description": "Local multiplayer party game platform for 1-4 players with 16 mini-games.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#183D30",
+  "theme_color": "#183D30",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

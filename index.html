@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#183D30" />
+  <meta name="description" content="PartyPlay 2.0 - Local multiplayer party gaming platform for 1-4 players with 16 mini-games." />
+  <title>PartyPlay 2.0 — Couch Co-Op Arcade</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="PartyPlay Home">
+        <img src="./icon.png" alt="PartyPlay logo" class="brand-logo" />
+        <span class="brand-name">PartyPlay <span class="brand-tag">2.0</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="games">Games</button>
+        <button type="button" class="nav-link" data-nav="leaderboard">Leaderboard</button>
+        <button type="button" class="nav-link" data-nav="profile">Profile</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="coin-pill" title="Total Coins">
+          <span>Coins:</span>
+          <strong id="headerCoins">0</strong>
+        </div>
+        <button type="button" id="installPwaBtn" class="btn btn-sage btn-sm hidden">Install App</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-labelledby="heroHeading">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">1–4 Local Players • Offline PWA • 16 Mini-Games</p>
+            <h1 id="heroHeading">One Screen. Four Players. Zero Lag.</h1>
+            <p class="hero-desc">
+              Jump straight into reflex duels, puzzle showdowns, drawing rounds, and arcade towers
+              with friends on a single laptop, tablet, or phone.
+            </p>
+            <div class="hero-actions">
+              <button type="button" id="playNowBtn" class="btn btn-cream">Play Now</button>
+              <button type="button" class="btn btn-outline" data-nav="games">Browse All 16 Games</button>
+            </div>
+          </div>
+
+          <div class="player-setup-panel">
+            <div class="panel-head">
+              <h2>Players (1–4)</h2>
+              <div class="player-count-group" role="group" aria-label="Select number of players">
+                <button type="button" class="count-btn" data-count="1">1P</button>
+                <button type="button" class="count-btn active" data-count="2">2P</button>
+                <button type="button" class="count-btn" data-count="3">3P</button>
+                <button type="button" class="count-btn" data-count="4">4P</button>
+              </div>
+            </div>
+            <div id="homePlayerInputs" class="player-inputs-grid"></div>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-card">
+            <span class="stat-label">Total Games Played</span>
+            <strong id="statGamesPlayed" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Coins</span>
+            <strong id="statTotalCoins" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Best Score</span>
+            <strong id="statBestScore" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Featured Games</h2>
+            <button type="button" class="link-btn" data-nav="games">View all 16</button>
+          </div>
+          <div id="featuredGamesGrid" class="games-grid"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h2>Recently Played</h2>
+          </div>
+          <div id="recentGamesList" class="recent-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- GAMES LIBRARY VIEW -->
+    <section id="view-games" class="view" aria-labelledby="gamesHeading">
+      <div class="container">
+        <div class="section-head wrap">
+          <div>
+            <h1 id="gamesHeading">Games Library</h1>
+            <p class="section-sub">All 16 games support local touch, mouse, and turn-based play.</p>
+          </div>
+          <div class="library-controls">
+            <input type="search" id="gameSearchInput" class="input" placeholder="Search games..." aria-label="Search games" />
+          </div>
+        </div>
+
+        <div id="categoryFilters" class="filter-pills" role="tablist" aria-label="Game categories">
+          <button type="button" class="pill active" data-category="all">All (16)</button>
+          <button type="button" class="pill" data-category="reflex">Reflex</button>
+          <button type="button" class="pill" data-category="puzzle">Puzzle</button>
+          <button type="button" class="pill" data-category="party">Party</button>
+          <button type="button" class="pill" data-category="arcade">Arcade</button>
+        </div>
+
+        <div id="allGamesGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD VIEW -->
+    <section id="view-leaderboard" class="view" aria-labelledby="leaderboardHeading">
+      <div class="container">
+        <div class="section-head wrap">
+          <div>
+            <h1 id="leaderboardHeading">Leaderboard</h1>
+            <p class="section-sub">Persistent rankings across all local sessions.</p>
+          </div>
+          <button type="button" id="resetLeaderboardBtn" class="btn btn-outline btn-sm">Reset Leaderboard</button>
+        </div>
+
+        <div class="table-card">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Total Score</th>
+                <th>Wins</th>
+                <th>Games Played</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view" aria-labelledby="profileHeading">
+      <div class="container">
+        <div class="section-head">
+          <h1 id="profileHeading">Player 1 Profile</h1>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-card">
+            <label for="profileNameInput" class="field-label">Primary Player Name</label>
+            <div class="inline-form">
+              <input type="text" id="profileNameInput" class="input" maxlength="20" placeholder="Enter your name" />
+              <button type="button" id="saveProfileNameBtn" class="btn btn-cream">Save</button>
+            </div>
+
+            <div class="profile-stats-grid">
+              <div class="mini-stat">
+                <span>Games Played</span>
+                <strong id="profileGamesPlayed">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Total Wins</span>
+                <strong id="profileWins">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Coins Earned</span>
+                <strong id="profileCoins">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Best Score</span>
+                <strong id="profileBestScore">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <h2>Recent Game History</h2>
+            <div id="profileHistoryList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GAME ARENA MODAL -->
+  <div id="gameModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="arenaTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="arena-header">
+        <div>
+          <h2 id="arenaTitle">Game Arena</h2>
+          <p id="arenaSubtitle" class="arena-sub"></p>
+        </div>
+        <div class="arena-controls">
+          <button type="button" id="arenaRestartBtn" class="btn btn-sage btn-sm">Restart</button>
+          <button type="button" id="arenaExitBtn" class="btn btn-outline btn-sm">Exit</button>
+        </div>
+      </div>
+
+      <div id="arenaPlayerCards" class="arena-players"></div>
+
+      <div class="arena-hud">
+        <div id="arenaTurnBadge" class="hud-badge">Turn: Player 1</div>
+        <div id="arenaScoreBadge" class="hud-badge">Score: 0</div>
+        <div id="arenaTimerBadge" class="hud-badge">Time: --</div>
+      </div>
+
+      <div id="arenaStage" class="arena-stage"></div>
+
+      <div id="arenaResultPanel" class="result-panel hidden">
+        <h3 id="resultHeading">Match Complete!</h3>
+        <p id="resultSummary" class="result-summary"></p>
+        <div id="resultRewardBanner" class="reward-banner"></div>
+        <div id="resultScores" class="result-scores"></div>
+        <div class="result-actions">
+          <button type="button" id="playAgainBtn" class="btn btn-cream">Play Again</button>
+          <button type="button" id="backToGamesBtn" class="btn btn-sage">Back to Games</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST / CONFIRMATION -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>PartyPlay 2.0</strong> — Offline-ready local party games for 1–4 players.</p>
+      <p class="footer-note">Saved locally in your browser via localStorage. No accounts required.</p>
+    </div>
+  </footer>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/multiplayer.js"></script>
+  <script src="./js/leaderboard.js"></script>
+  <script src="./js/games.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
